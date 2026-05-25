@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Pelatihan Kotoba N5 - V2</title>
+    <style>
+      :root {
+        --primary: #d32f2f;
+        --secondary: #1976d2;
+        --bg: #f4f4f9;
+        --text: #333;
+        --card-bg: #fff;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      h1 {
+        color: var(--primary);
+        text-align: center;
+      }
+
+      /* Kontainer Utama */
+      .app-container {
+        width: 100%;
+        max-width: 450px;
+        background: var(--card-bg);
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Menu Harian */
+      .menu-btn {
+        width: 100%;
+        padding: 15px;
+        margin-bottom: 10px;
+        background: #e0e0e0;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .menu-btn:hover {
+        background: #d5d5d5;
+      }
+
+      /* Navigasi */
+      .nav-bar {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+      }
+      .back-btn {
+        background: #555;
+        color: white;
+        padding: 5px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      /* Area Flashcard */
+      .flashcard {
+        width: 100%;
+        height: 250px;
+        background-color: var(--card-bg);
+        border: 2px solid #eee;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        position: relative;
+        margin-bottom: 20px;
+      }
+      .kanji {
+        font-size: 3.5rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+      .romaji {
+        font-size: 1.2rem;
+        color: #666;
+        margin-bottom: 5px;
+      }
+      .arti {
+        font-size: 1.5rem;
+        color: var(--primary);
+        font-weight: bold;
+      }
+
+      .controls {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+      }
+      .btn-action {
+        flex: 1;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        color: white;
+        cursor: pointer;
+      }
+      .btn-lupa {
+        background: #f44336;
+      }
+      .btn-ingat {
+        background: #4caf50;
+      }
+
+      /* Area Kuis */
+      .quiz-question {
+        font-size: 4rem;
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: bold;
+        color: var(--text);
+      }
+      .quiz-options {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .quiz-option {
+        padding: 15px;
+        background: var(--secondary);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        cursor: pointer;
+      }
+      .quiz-option:hover {
+        background: #1565c0;
+      }
+
+      /* Pengatur Visibilitas Layar */
+      .screen {
+        display: none;
+      }
+      .screen.active {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-container">
+      <h1>Pelatihan Kotoba</h1>
+
+      <div id="screen-menu" class="screen active">
+        <h3>Pilih Materi:</h3>
+        <div id="day-list"></div>
+      </div>
+
+      <div id="screen-mode" class="screen">
+        <div class="nav-bar">
+          <button class="back-btn" onclick="showScreen('screen-menu')">
+            ← Kembali
+          </button>
+          <span id="selected-day-title" style="font-weight: bold">Hari X</span>
+        </div>
+        <button
+          class="menu-btn"
+          style="background: var(--primary); color: white"
+          onclick="mulaiFlashcard()"
+        >
+          Belajar (Flashcard)
+        </button>
+        <button
+          class="menu-btn"
+          style="background: var(--secondary); color: white"
+          onclick="mulaiKuis()"
+        >
+          Uji Kuis (Kanji -> Arti)
+        </button>
+      </div>
+
+      <div id="screen-flashcard" class="screen">
+        <div class="nav-bar">
+          <button class="back-btn" onclick="showScreen('screen-mode')">
+            ← Kembali
+          </button>
+          <span
+            >Progres: <span id="fc-progress">0</span>/<span id="fc-total"
+              >0</span
+            ></span
+          >
+        </div>
+        <div class="flashcard" onclick="flipCard()">
+          <div id="fc-front">
+            <div class="kanji" id="fc-kanji">-</div>
+            <div style="font-size: 0.9rem; color: #888; margin-top: 20px">
+              Klik untuk jawaban & suara
+            </div>
+          </div>
+          <div id="fc-back" style="display: none; text-align: center">
+            <div class="romaji" id="fc-romaji">-</div>
+            <div class="arti" id="fc-arti">-</div>
+          </div>
+        </div>
+        <div class="controls" id="fc-controls" style="display: none">
+          <button class="btn-action btn-lupa" onclick="evaluasiFC(false)">
+            Lupa / Sulit
+          </button>
+          <button class="btn-action btn-ingat" onclick="evaluasiFC(true)">
+            Ingat / Mudah
+          </button>
+        </div>
+      </div>
+
+      <div id="screen-quiz" class="screen">
+        <div class="nav-bar">
+          <button class="back-btn" onclick="showScreen('screen-mode')">
+            ← Kembali
+          </button>
+          <span
+            >Soal: <span id="qz-progress">1</span>/<span id="qz-total"
+              >0</span
+            ></span
+          >
+        </div>
+        <div class="quiz-question" id="qz-kanji">-</div>
+        <div class="quiz-options" id="qz-options"></div>
+      </div>
+    </div>
+
+    <script>
+      // DATABASE KOTOBA N5 - LENGKAP SEMUA RUMPUN (BAB 1 - 5)
+      // DATABASE LENGKAP & SIAP UPDATE (BAB 1 - 25)
+      const database = {
+        "MNN Bab 1: Perkenalan Diri & Profesi": [
+          { kanji: "私", romaji: "watashi", arti: "[Noun] Saya" },
+          { kanji: "あなた", romaji: "anata", arti: "[Noun] Anda / Kamu" },
+          { kanji: "先生", romaji: "sensei", arti: "[Noun] Guru / Pengajar" },
+          {
+            kanji: "学生",
+            romaji: "gakusei",
+            arti: "[Noun] Pelajar / Mahasiswa",
+          },
+          {
+            kanji: "会社員",
+            romaji: "kaishain",
+            arti: "[Noun] Karyawan perusahaan",
+          },
+          { kanji: "銀行員", romaji: "ginkouin", arti: "[Noun] Karyawan bank" },
+          { kanji: "医者", romaji: "isha", arti: "[Noun] Dokter" },
+          { kanji: "研究者", romaji: "kenkyuusha", arti: "[Noun] Peneliti" },
+          { kanji: "大学", romaji: "daigaku", arti: "[Noun] Universitas" },
+          { kanji: "病院", romaji: "byouin", arti: "[Noun] Rumah sakit" },
+          {
+            kanji: "誰（どなた）",
+            romaji: "dare (donata)",
+            arti: "[Tanya] Siapa (Donata lebih sopan)",
+          },
+          { kanji: "歳", romaji: "sai", arti: "[Sufiks] Umur / Usia" },
+          { kanji: "何歳", romaji: "nansai", arti: "[Tanya] Umur berapa" },
+          { kanji: "はい", romaji: "hai", arti: "[Keterangan] Ya" },
+          {
+            kanji: "いいえ",
+            romaji: "iie",
+            arti: "[Keterangan] Tidak / Bukan",
+          },
+          {
+            kanji: "初めまして",
+            romaji: "hajimemashite",
+            arti: "[Ungkapan] Perkenalkan (Awal pertemuan)",
+          },
+          {
+            kanji: "から来ました",
+            romaji: "kara kimashita",
+            arti: "[Ungkapan] Datang dari... (Asal negara)",
+          },
+          {
+            kanji: "どうぞよろしく",
+            romaji: "douzo yoroshiku",
+            arti: "[Ungkapan] Senang bertemu dengan Anda",
+          },
+          {
+            kanji: "失礼ですが",
+            romaji: "shitsurei desuga",
+            arti: "[Ungkapan] Permisi, maaf (saat bertanya hal personal)",
+          },
+          {
+            kanji: "お名前は？",
+            romaji: "onamae wa?",
+            arti: "[Ungkapan] Siapa nama Anda?",
+          },
+        ],
+        "MNN Bab 2: Benda Sekitar & Kepemilikan": [
+          {
+            kanji: "これ",
+            romaji: "kore",
+            arti: "[Ganti] Ini (dekat pembicara)",
+          },
+          {
+            kanji: "それ",
+            romaji: "sore",
+            arti: "[Ganti] Itu (dekat lawan bicara)",
+          },
+          {
+            kanji: "あれ",
+            romaji: "are",
+            arti: "[Ganti] Itu (jauh dari keduanya)",
+          },
+          {
+            kanji: "この",
+            romaji: "kono",
+            arti: "[Penunjuk] ...ini (diikuti kata benda)",
+          },
+          {
+            kanji: "その",
+            romaji: "sono",
+            arti: "[Penunjuk] ...itu (diikuti kata benda)",
+          },
+          {
+            kanji: "あの",
+            romaji: "ano",
+            arti: "[Penunjuk] ...itu jauh (diikuti kata benda)",
+          },
+          { kanji: "本", romaji: "hon", arti: "[Noun] Buku" },
+          { kanji: "辞書", romaji: "jisho", arti: "[Noun] Kamus" },
+          { kanji: "雑誌", romaji: "zasshi", arti: "[Noun] Majalah" },
+          { kanji: "新聞", romaji: "shinbun", arti: "[Noun] Koran" },
+          { kanji: "ノート", romaji: "nooto", arti: "[Noun] Buku catatan" },
+          {
+            kanji: "手帳",
+            romaji: "techou",
+            arti: "[Noun] Buku agenda / Memo",
+          },
+          { kanji: "名刺", romaji: "meishi", arti: "[Noun] Kartu nama" },
+          {
+            kanji: "カード",
+            romaji: "kaado",
+            arti: "[Noun] Kartu (ATM/Kredit)",
+          },
+          { kanji: "鉛筆", romaji: "enpitsu", arti: "[Noun] Pensil" },
+          { kanji: "ボールペン", romaji: "boorupen", arti: "[Noun] Pulpen" },
+          { kanji: "鍵", romaji: "kagi", arti: "[Noun] Kunci" },
+          { kanji: "時計", romaji: "tokei", arti: "[Noun] Jam / Arloji" },
+          { kanji: "傘", romaji: "kasa", arti: "[Noun] Payung" },
+          { kanji: "何", romaji: "nan / nani", arti: "[Tanya] Apa" },
+        ],
+        "MNN Bab 3: Tempat, Lokasi & Arah": [
+          { kanji: "ここ", romaji: "koko", arti: "[Ganti] Sini / Di sini" },
+          { kanji: "そこ", romaji: "soko", arti: "[Ganti] Situ / Di situ" },
+          { kanji: "あそこ", romaji: "asoko", arti: "[Ganti] Sana / Di sana" },
+          { kanji: "どこ", romaji: "doko", arti: "[Tanya] Di mana" },
+          {
+            kanji: "こちら",
+            romaji: "kochira",
+            arti: "[Sopan] Sebelah sini / Ke sini",
+          },
+          {
+            kanji: "そちら",
+            romaji: "sochira",
+            arti: "[Sopan] Sebelah situ / Ke situ",
+          },
+          {
+            kanji: "あちら",
+            romaji: "achira",
+            arti: "[Sopan] Sebelah sana / Ke sana",
+          },
+          {
+            kanji: "どちら",
+            romaji: "dochira",
+            arti: "[Tanya-Sopan] Sebelah mana / Ke mana",
+          },
+          { kanji: "教室", romaji: "kyoushitsu", arti: "[Noun] Kamap kelas" },
+          {
+            kanji: "食堂",
+            romaji: "shokudou",
+            arti: "[Noun] Kantin / Tempat makan",
+          },
+          {
+            kanji: "事務所",
+            romaji: "jimusho",
+            arti: "[Noun] Kantor / Ruang kerja",
+          },
+          {
+            kanji: "会議室",
+            romaji: "kaigishitsu",
+            arti: "[Noun] Ruang rapat",
+          },
+          {
+            kanji: "受付",
+            romaji: "uketsuke",
+            arti: "[Noun] Resepsionis / Meja informasi",
+          },
+          { kanji: "ロビー", romaji: "robyi", arti: "[Noun] Lobi" },
+          { kanji: "部屋", romaji: "heya", arti: "[Noun] Kamar / Ruangan" },
+          {
+            kanji: "お手洗い",
+            romaji: "otearai",
+            arti: "[Noun] Toilet / Kamar kecil",
+          },
+          { kanji: "階段", romaji: "kaidan", arti: "[Noun] Tangga" },
+          {
+            kanji: "エレベーター",
+            romaji: "erebeetaa",
+            arti: "[Noun] Lift / Elevator",
+          },
+          { kanji: "会社", romaji: "kaisha", arti: "[Noun] Perusahaan" },
+          { kanji: "家", romaji: "ie / uchi", arti: "[Noun] Rumah" },
+        ],
+        "MNN Bab 4: Waktu, Hari & Kata Kerja Dasar": [
+          { kanji: "時", romaji: "ji", arti: "[Sufiks] Jam ... (Waktu)" },
+          { kanji: "分", romaji: "fun / pun", arti: "[Sufiks] Menit" },
+          { kanji: "半", romaji: "han", arti: "[Noun] Setengah / 30 Menit" },
+          { kanji: "何時", romaji: "nanji", arti: "[Tanya] Jam berapa" },
+          { kanji: "何分", romaji: "nanpun", arti: "[Tanya] Berapa menit" },
+          { kanji: "起きる", romaji: "okiru", arti: "[Verb] Bangun tidur" },
+          { kanji: "寝る", romaji: "neru", arti: "[Verb] Tidur" },
+          { kanji: "働く", romaji: "hataraku", arti: "[Verb] Bekerja" },
+          { kanji: "休む", romaji: "yasumu", arti: "[Verb] Istirahat / Libur" },
+          { kanji: "勉強する", romaji: "benkyou suru", arti: "[Verb] Belajar" },
+          {
+            kanji: "終わる",
+            romaji: "owaru",
+            arti: "[Verb] Selesai / Berakhir",
+          },
+          { kanji: "今", romaji: "ima", arti: "[Adverb] Sekarang" },
+          { kanji: "朝", romaji: "asa", arti: "[Noun] Pagi" },
+          { kanji: "昼", romaji: "hiru", arti: "[Noun] Siang" },
+          { kanji: "晩", romaji: "ban", arti: "[Noun] Malam" },
+          {
+            kanji: "一昨日に",
+            romaji: "ototoshi",
+            arti: "[Adverb] Dua tahun lalu",
+          },
+          { kanji: "昨日", romaji: "kinou", arti: "[Adverb] Kemarin" },
+          { kanji: "今日", romaji: "kyou", arti: "[Adverb] Hari ini" },
+          { kanji: "明日", romaji: "ashita", arti: "[Adverb] Besok" },
+          { kanji: "明後日", romaji: "asatte", arti: "[Adverb] Besok lusa" },
+        ],
+        "MNN Bab 5: Perpindahan Tempat & Transportasi": [
+          { kanji: "行く", romaji: "iku", arti: "[Verb] Pergi" },
+          { kanji: "来る", romaji: "kuru", arti: "[Verb] Datang" },
+          { kanji: "帰る", romaji: "kaeru", arti: "[Verb] Pulang / Kembali" },
+          { kanji: "電車", romaji: "densha", arti: "[Noun] Kereta listrik" },
+          {
+            kanji: "地下鉄",
+            romaji: "chikatetsu",
+            arti: "[Noun] Kereta bawah tanah",
+          },
+          {
+            kanji: "新幹線",
+            romaji: "shinkansen",
+            arti: "[Noun] Shinkansen (Kereta cepat)",
+          },
+          { kanji: "バス", romaji: "basu", arti: "[Noun] Bus" },
+          { kanji: "タクシー", romaji: "takushii", arti: "[Noun] Taksi" },
+          { kanji: "自転車", romaji: "jitensha", arti: "[Noun] Sepeda" },
+          {
+            kanji: "歩いて",
+            romaji: "aruite",
+            arti: "[Adverb] Dengan berjalan kaki",
+          },
+          { kanji: "人", romaji: "hito", arti: "[Noun] Orang" },
+          {
+            kanji: "友達",
+            romaji: "tomodachi",
+            arti: "[Noun] Teman / Sahabat",
+          },
+          { kanji: "彼", romaji: "kare", arti: "[Noun] Dia laki-laki / Pacar" },
+          {
+            kanji: "彼女",
+            romaji: "kanojo",
+            arti: "[Noun] Dia perempuan / Pacar",
+          },
+          { kanji: "家族", romaji: "kazoku", arti: "[Noun] Keluarga" },
+          { kanji: "一人で", romaji: "hitori de", arti: "[Adverb] Sendirian" },
+          { kanji: "いつ", romaji: "itsu", arti: "[Tanya] Kapan" },
+          { kanji: "来週", romaji: "raishuu", arti: "[Adverb] Minggu depan" },
+          { kanji: "来月", romaji: "raigetsu", arti: "[Adverb] Bulan depan" },
+          { kanji: "来年", romaji: "rainen", arti: "[Adverb] Tahun depan" },
+        ],
+        "MNN Bab 6: Aktivitas Harian & Objek Konsumsi": [
+          { kanji: "食べる", romaji: "taberu", arti: "[Verb] Makan" },
+          { kanji: "飲む", romaji: "nomu", arti: "[Verb] Minum" },
+          {
+            kanji: "吸う（たばこを）",
+            romaji: "suu",
+            arti: "[Verb] Merokok / Menghirup",
+          },
+          { kanji: "見る", romaji: "miru", arti: "[Verb] Melihat / Menonton" },
+          { kanji: "聞く", romaji: "kiku", arti: "[Verb] Mendengar" },
+          { kanji: "読む", romaji: "yomu", arti: "[Verb] Membaca" },
+          {
+            kanji: "書く",
+            romaji: "kaku",
+            arti: "[Verb] Menulis / Menggambar",
+          },
+          { kanji: "買う", romaji: "kau", arti: "[Verb] Membeli" },
+          {
+            kanji: "撮る（写真を）",
+            romaji: "toru",
+            arti: "[Verb] Mengambil (Foto)",
+          },
+          {
+            kanji: "する",
+            romaji: "suru",
+            arti: "[Verb] Melakukan / Mengerjakan",
+          },
+          {
+            kanji: "会う（友達に）",
+            romaji: "au",
+            arti: "[Verb] Bertemu (Teman)",
+          },
+          { kanji: "ご飯", romaji: "gohan", arti: "[Noun] Nasi / Makanan" },
+          { kanji: "朝ご飯", romaji: "asagohan", arti: "[Noun] Sarapan pagi" },
+          { kanji: "昼ご飯", romaji: "hirugohan", arti: "[Noun] Makan siang" },
+          { kanji: "晩ご飯", romaji: "bangohan", arti: "[Noun] Makan malam" },
+          { kanji: "パン", romaji: "pan", arti: "[Noun] Roti" },
+          { kanji: "卵", romaji: "tamago", arti: "[Noun] Telur" },
+          { kanji: "肉", romaji: "niku", arti: "[Noun] Daging" },
+          { kanji: "魚", romaji: "sakana", arti: "[Noun] Ikan" },
+          { kanji: "野菜", romaji: "yasai", arti: "[Noun] Sayuran" },
+        ],
+        "MNN Bab 7: Alat, Media & Hubungan Keluarga": [
+          {
+            kanji: "切る",
+            romaji: "kiru",
+            arti: "[Verb] Memotong / Menggunting",
+          },
+          { kanji: "送る", romaji: "okuru", arti: "[Verb] Mengirim" },
+          { kanji: "あげる", romaji: "ageru", arti: "[Verb] Memberi" },
+          { kanji: "もらう", romaji: "morau", arti: "[Verb] Menerima" },
+          { kanji: "貸す", romaji: "kasu", arti: "[Verb] Meminjamkan" },
+          { kanji: "借りる", romaji: "kariru", arti: "[Verb] Meminjam" },
+          {
+            kanji: "教える",
+            romaji: "oshieru",
+            arti: "[Verb] Mengajar / Memberitahu",
+          },
+          {
+            kanji: "習う",
+            romaji: "narau",
+            arti: "[Verb] Belajar (dari seseorang)",
+          },
+          {
+            kanji: "かける（電話を）",
+            romaji: "kakeru",
+            arti: "[Verb] Menelepon",
+          },
+          { kanji: "手", romaji: "te", arti: "[Noun] Tangan" },
+          { kanji: "箸", romaji: "hashi", arti: "[Noun] Sumpit" },
+          { kanji: "スプーン", romaji: "supuun", arti: "[Noun] Sendok" },
+          { kanji: "ナイフ", romaji: "naifu", arti: "[Noun] Pisau" },
+          { kanji: "フォーク", romaji: "fooku", arti: "[Noun] Garpu" },
+          { kanji: "はさみ", romaji: "hasami", arti: "[Noun] Gunting" },
+          { kanji: "パソコン", romaji: "pasokon", arti: "[Noun] PC / Laptop" },
+          { kanji: "携帯", romaji: "keitai", arti: "[Noun] HP / Ponsel" },
+          { kanji: "手紙", romaji: "tegami", arti: "[Noun] Surat" },
+          { kanji: "消しゴム", romaji: "keshigomu", arti: "[Noun] Penghapus" },
+          { kanji: "紙", romaji: "kami", arti: "[Noun] Kertas" },
+        ],
+        "MNN Bab 8: Kata Sifat (Kesan & Karakteristik)": [
+          { kanji: "大きい", romaji: "ookii", arti: "[Adj-I] Besar" },
+          { kanji: "小さい", romaji: "chiisai", arti: "[Adj-I] Kecil" },
+          { kanji: "新しい", romaji: "atarashii", arti: "[Adj-I] Baru" },
+          { kanji: "古い", romaji: "furui", arti: "[Adj-I] Lama / Tua / Kuno" },
+          {
+            kanji: "いい（良い）",
+            romaji: "ii (yoi)",
+            arti: "[Adj-I] Bagus / Baik",
+          },
+          { kanji: "悪い", romaji: "warui", arti: "[Adj-I] Buruk / Jelek" },
+          {
+            kanji: "暑い / 熱い",
+            romaji: "atsui",
+            arti: "[Adj-I] Panas (Cuaca / Benda)",
+          },
+          { kanji: "寒い", romaji: "samui", arti: "[Adj-I] Dingin (Cuaca)" },
+          {
+            kanji: "冷たい",
+            romaji: "tsumetai",
+            arti: "[Adj-I] Dingin (Sentuhan / Benda)",
+          },
+          {
+            kanji: "難しい",
+            romaji: "muzukashii",
+            arti: "[Adj-I] Sulit / Susah",
+          },
+          {
+            kanji: "易しい",
+            romaji: "yasashii",
+            arti: "[Adj-I] Mudah / Gampang",
+          },
+          { kanji: "高い", romaji: "takai", arti: "[Adj-I] Mahal / Tinggi" },
+          { kanji: "安い", romaji: "yasui", arti: "[Adj-I] Murah" },
+          {
+            kanji: "面白い",
+            romaji: "omashiroi",
+            arti: "[Adj-I] Menarik / Lucu",
+          },
+          { kanji: "美味しい", romaji: "oishii", arti: "[Adj-I] Enak / Lezat" },
+          { kanji: "忙しい", romaji: "isogashii", arti: "[Adj-I] Sibuk" },
+          { kanji: "楽しい", romaji: "tanoshii", arti: "[Adj-I] Menyenangkan" },
+          {
+            kanji: "ハンサム（な）",
+            romaji: "hansamu",
+            arti: "[Adj-Na] Tampan / Ganteng",
+          },
+          {
+            kanji: "親切（な）",
+            romaji: "shinsetsu",
+            arti: "[Adj-Na] Ramah / Baik hati",
+          },
+          {
+            kanji: "元気（な）",
+            romaji: "genki",
+            arti: "[Adj-Na] Sehat / Bersemangat",
+          },
+        ],
+        "MNN Bab 9: Keberbakatan, Sifat & Preferensi": [
+          {
+            kanji: "好き（な）",
+            romaji: "suki",
+            arti: "[Adj-Na] Suka / Gemar",
+          },
+          {
+            kanji: "嫌い（な）",
+            romaji: "kirai",
+            arti: "[Adj-Na] Benci / Tidak suka",
+          },
+          {
+            kanji: "上手（な）",
+            romaji: "jouzu",
+            arti: "[Adj-Na] Pandai / Mahir",
+          },
+          {
+            kanji: "下手（な）",
+            romaji: "heta",
+            arti: "[Adj-Na] Bodoh / Tidak mahir",
+          },
+          {
+            kanji: "分かる",
+            romaji: "wakaru",
+            arti: "[Verb] Mengerti / Paham",
+          },
+          {
+            kanji: "ある",
+            romaji: "aru",
+            arti: "[Verb] Ada / Memiliki (Benda mati)",
+          },
+          { kanji: "料理", romaji: "ryouri", arti: "[Noun] Masakan / Kuliner" },
+          { kanji: "飲み物", romaji: "nomimono", arti: "[Noun] Minuman" },
+          { kanji: "スポーツ", romaji: "supootsu", arti: "[Noun] Olahraga" },
+          { kanji: "野球", romaji: "yakyuu", arti: "[Noun] Bisbol" },
+          { kanji: "ダンス", romaji: "dansu", arti: "[Noun] Dansa / Tari" },
+          { kanji: "音楽", romaji: "ongaku", arti: "[Noun] Musik" },
+          { kanji: "歌", romaji: "uta", arti: "[Noun] Lagu" },
+          { kanji: "時間", romaji: "jikan", arti: "[Noun] Waktu" },
+          { kanji: "用事", romaji: "youji", arti: "[Noun] Urusan / Keperluan" },
+          { kanji: "約束", romaji: "yakusoku", arti: "[Noun] Janji" },
+          { kanji: "たくさん", romaji: "takusan", arti: "[Adverb] Banyak" },
+          { kanji: "少し", romaji: "sukoshi", arti: "[Adverb] Sedikit" },
+          {
+            kanji: "全然",
+            romaji: "zenzen",
+            arti: "[Adverb] Sama sekali tidak (diikuti negatif)",
+          },
+          {
+            kanji: "だいたい",
+            romaji: "daitai",
+            arti: "[Adverb] Sebagian besar / Kurang lebih",
+          },
+        ],
+        "MNN Bab 10: Eksistensi & Posisi Keberadaan": [
+          {
+            kanji: "ある",
+            romaji: "aru",
+            arti: "[Verb] Ada (Untuk benda mati / tanaman)",
+          },
+          {
+            kanji: "いる",
+            romaji: "iru",
+            arti: "[Verb] Ada (Untuk makhluk hidup / manusia / hewan)",
+          },
+          {
+            kanji: "男の人",
+            romaji: "otoko no hito",
+            arti: "[Noun] Pria dewasa",
+          },
+          {
+            kanji: "女の人",
+            romaji: "onna no hito",
+            arti: "[Noun] Wanita dewasa",
+          },
+          {
+            kanji: "男の子",
+            romaji: "otoko no ko",
+            arti: "[Noun] Anak laki-laki",
+          },
+          {
+            kanji: "女の子",
+            romaji: "onna no ko",
+            arti: "[Noun] Anak perempuan",
+          },
+          { kanji: "犬", romaji: "inu", arti: "[Noun] Anjing" },
+          { kanji: "猫", romaji: "neko", arti: "[Noun] Kucing" },
+          { kanji: "木", romaji: "ki", arti: "[Noun] Pohon" },
+          { kanji: "物", romaji: "mono", arti: "[Noun] Barang / Sesuatu" },
+          { kanji: "冷蔵庫", romaji: "reizouko", arti: "[Noun] Kulkas" },
+          {
+            kanji: "ベッド",
+            romaji: "beddo",
+            arti: "[Noun] Ranjang / Tempat tidur",
+          },
+          { kanji: "棚", romaji: "tana", arti: "[Noun] Rak / Lemari buku" },
+          { kanji: "ドア", romaji: "doa", arti: "[Noun] Pintu" },
+          { kanji: "窓", romaji: "mado", arti: "[Noun] Jendela" },
+          {
+            kanji: "ポスト",
+            romaji: "posuto",
+            arti: "[Noun] Kotak surat / Kotak pos",
+          },
+          { kanji: "ビル", romaji: "biru", arti: "[Noun] Gedung bertingkat" },
+          { kanji: "公園", romaji: "kouen", arti: "[Noun] Taman" },
+          {
+            kanji: "喫茶店",
+            romaji: "kissaten",
+            arti: "[Noun] Kedai kopi / Kafe",
+          },
+          { kanji: "本屋", romaji: "honya", arti: "[Noun] Toko buku" },
+        ],
+        // SLOT KOSONG UNTUK UPDATE BERTAHAP KAMU NANTI (Tinggal ganti isinya)
+        "MNN Bab 11-15: Slot Belajar": [
+          {
+            kanji: "サンプル",
+            romaji: "sanpuru",
+            arti: "Contoh data (Silakan diganti nanti)",
+          },
+        ],
+        "MNN Bab 16-20: Slot Belajar": [
+          {
+            kanji: "サンプル",
+            romaji: "sanpuru",
+            arti: "Contoh data (Silakan diganti nanti)",
+          },
+        ],
+        "MNN Bab 21-25: Slot Belajar": [
+          {
+            kanji: "サンプル",
+            romaji: "sanpuru",
+            arti: "Contoh data (Silakan diganti nanti)",
+          },
+        ],
+      };
+
+      let hariTerpilih = "";
+      let materiAktif = [];
+      let indexSaatIni = 0;
+      let isCardFlipped = false;
+
+      // FUNGSI NAVIGASI LAYAR
+      function showScreen(screenId) {
+        document
+          .querySelectorAll(".screen")
+          .forEach((s) => s.classList.remove("active"));
+        document.getElementById(screenId).classList.add("active");
+      }
+
+      // RENDER MENU HARI
+      function renderMenu() {
+        const list = document.getElementById("day-list");
+        list.innerHTML = "";
+        for (let hari in database) {
+          let btn = document.createElement("button");
+          btn.className = "menu-btn";
+          btn.innerText = hari + ` (${database[hari].length} Kata)`;
+          btn.onclick = () => pilihHari(hari);
+          list.appendChild(btn);
+        }
+      }
+
+      function pilihHari(hari) {
+        hariTerpilih = hari;
+        document.getElementById("selected-day-title").innerText = hari;
+        showScreen("screen-mode");
+      }
+
+      // ================== LOGIKA FLASHCARD ==================
+      function mulaiFlashcard() {
+        // Duplikat array agar tidak merusak data asli
+        materiAktif = [...database[hariTerpilih]].sort(
+          () => 0.5 - Math.random(),
+        );
+        indexSaatIni = 0;
+        document.getElementById("fc-total").innerText = materiAktif.length;
+        renderFlashcard();
+        showScreen("screen-flashcard");
+      }
+
+      function renderFlashcard() {
+        if (indexSaatIni >= materiAktif.length) {
+          alert("Sesi belajar selesai!");
+          showScreen("screen-mode");
+          return;
+        }
+        document.getElementById("fc-progress").innerText = indexSaatIni;
+
+        let kata = materiAktif[indexSaatIni];
+        document.getElementById("fc-kanji").innerText = kata.kanji;
+        document.getElementById("fc-romaji").innerText = kata.romaji;
+        document.getElementById("fc-arti").innerText = kata.arti;
+
+        isCardFlipped = false;
+        document.getElementById("fc-front").style.display = "block";
+        document.getElementById("fc-back").style.display = "none";
+        document.getElementById("fc-controls").style.display = "none";
+      }
+
+      function flipCard() {
+        if (!isCardFlipped) {
+          document.getElementById("fc-front").style.display = "none";
+          document.getElementById("fc-back").style.display = "block";
+          document.getElementById("fc-controls").style.display = "flex";
+          isCardFlipped = true;
+
+          // Suara
+          window.speechSynthesis.cancel();
+          let suara = new SpeechSynthesisUtterance(
+            materiAktif[indexSaatIni].kanji,
+          );
+          suara.lang = "ja-JP";
+          suara.rate = 0.8;
+          window.speechSynthesis.speak(suara);
+        } else {
+          document.getElementById("fc-front").style.display = "block";
+          document.getElementById("fc-back").style.display = "none";
+          isCardFlipped = false;
+        }
+      }
+
+      function evaluasiFC(ingat) {
+        if (!ingat) {
+          // Jika lupa, lempar ke paling belakang
+          materiAktif.push(materiAktif[indexSaatIni]);
+          document.getElementById("fc-total").innerText = materiAktif.length; // Update total antrean
+        }
+        indexSaatIni++;
+        renderFlashcard();
+      }
+
+      // ================== LOGIKA KUIS ==================
+      let soalKuis = [];
+      let indexKuis = 0;
+
+      function mulaiKuis() {
+        if (database[hariTerpilih].length < 4) {
+          alert(
+            "Kuis butuh minimal 4 kata dalam database hari ini untuk membuat pilihan ganda.",
+          );
+          return;
+        }
+        soalKuis = [...database[hariTerpilih]].sort(() => 0.5 - Math.random());
+        indexKuis = 0;
+        document.getElementById("qz-total").innerText = soalKuis.length;
+        renderKuis();
+        showScreen("screen-quiz");
+      }
+
+      function renderKuis() {
+        if (indexKuis >= soalKuis.length) {
+          alert("Kuis Selesai! Kerja Bagus.");
+          showScreen("screen-mode");
+          return;
+        }
+
+        document.getElementById("qz-progress").innerText = indexKuis + 1;
+        let kataBenar = soalKuis[indexKuis];
+        document.getElementById("qz-kanji").innerText = kataBenar.kanji;
+
+        // Generate 3 pilihan salah
+        let pilihanSalah = database[hariTerpilih].filter(
+          (k) => k.kanji !== kataBenar.kanji,
+        );
+        pilihanSalah = pilihanSalah.sort(() => 0.5 - Math.random()).slice(0, 3);
+
+        let semuaPilihan = [kataBenar, ...pilihanSalah].sort(
+          () => 0.5 - Math.random(),
+        );
+
+        const optContainer = document.getElementById("qz-options");
+        optContainer.innerHTML = "";
+
+        semuaPilihan.forEach((pilihan) => {
+          let btn = document.createElement("button");
+          btn.className = "quiz-option";
+          // Tampilkan romaji dan arti di tombol pilihan
+          btn.innerText = `${pilihan.romaji} - ${pilihan.arti}`;
+          btn.onclick = () =>
+            cekJawaban(pilihan.kanji === kataBenar.kanji, kataBenar.kanji);
+          optContainer.appendChild(btn);
+        });
+      }
+
+      function cekJawaban(isBenar, kanjiBenar) {
+        if (isBenar) {
+          alert("BENAR! 🎉");
+
+          // Putar suara jika benar
+          window.speechSynthesis.cancel();
+          let suara = new SpeechSynthesisUtterance(kanjiBenar);
+          suara.lang = "ja-JP";
+          suara.rate = 0.8;
+          window.speechSynthesis.speak(suara);
+
+          indexKuis++;
+          renderKuis();
+        } else {
+          alert("SALAH. Coba lagi!");
+        }
+      }
+
+      // Inisialisasi Aplikasi
+      renderMenu();
+    </script>
+  </body>
+</html>
