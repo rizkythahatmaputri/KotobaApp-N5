@@ -9,15 +9,116 @@
   <body>
     <div class="app-container">
       <h1>Pelatihan Kotoba</h1>
+      <div class="stats-bar" id="stats-bar"></div>
 
       <div id="screen-menu" class="screen active">
-        <h3>Pilih Materi:</h3>
-        <div id="day-list"></div>
+        <div class="tab-nav">
+          <button class="tab-btn active" data-tab="kosakata" onclick="switchTab('kosakata')">📖 Kosakata</button>
+          <button class="tab-btn" data-tab="pertemuan" onclick="switchTab('pertemuan')">🗓️ Pertemuan</button>
+          <button class="tab-btn" data-tab="tips" onclick="switchTab('tips')">💡 Tips</button>
+        </div>
+
+        <div id="tab-kosakata" class="tab-panel active">
+          <div id="kosakata-list"></div>
+        </div>
+
+        <div id="tab-pertemuan" class="tab-panel">
+          <p class="tab-desc">
+            Rekap tiap pertemuan kelas WKWK Japanese, biar kamu tetap update
+            walau nggak sempat ikut kelasnya. Centang materi yang sudah kamu
+            baca/pelajari.
+          </p>
+          <div id="pertemuan-list"></div>
+        </div>
+
+        <div id="tab-tips" class="tab-panel">
+          <div class="tips-section">
+            <h4>🔥 Target N5 Oktober 2026 — sisa waktu terbatas</h4>
+            <p>
+              Fokus utama: kosakata dasar dulu (tab Kosakata) + kanji &amp; tata
+              bahasa dasar (tab Pertemuan). 3–4 minggu terakhir sebelum ujian
+              baru latihan soal N5 (choukai &amp; dokkai).
+            </p>
+          </div>
+          <div class="tips-section">
+            <h4>🔁 Spaced Repetition Sederhana</h4>
+            <p>
+              Ulangi kata yang sama di H+1, H+3, lalu H+7. Di mode Flashcard,
+              tombol <b>"Lupa/Sulit"</b> otomatis memasukkan kata itu balik ke
+              antrian — percayakan ke sistem ini, jangan buru-buru skip kartu
+              yang kamu lupa.
+            </p>
+          </div>
+          <div class="tips-section">
+            <h4>🎯 Active Recall, Bukan Cuma Baca</h4>
+            <p>
+              Sebelum klik/balik kartu, coba tebak dulu artinya di kepala.
+              Setelah beberapa kali flashcard, uji diri sungguhan pakai mode
+              <b>Kuis</b>.
+            </p>
+          </div>
+          <div class="tips-section">
+            <h4>🧠 Mnemonic untuk Kanji</h4>
+            <p>
+              Hubungkan bentuk kanji dengan cerita/gambar. Contoh paling
+              gampang: 一 二 三 tinggal hitung jumlah garisnya (1, 2, 3
+              garis). Kenali juga <b>bushu</b> (bagian pembentuk kanji) —
+              bantu banget buat menebak arti kanji baru yang mirip.
+            </p>
+          </div>
+          <div class="tips-section">
+            <h4>📦 Chunking per Tema</h4>
+            <p>
+              Belajar per kategori (keluarga, tempat, sekolah, dst) lebih
+              nempel di ingatan daripada kata acak — makanya kosakata WKWK di
+              tab Kosakata sengaja dikelompokkan per tema, ikuti urutan
+              nomornya.
+            </p>
+          </div>
+          <div class="tips-section">
+            <h4>🗣️ Shadowing untuk Choukai &amp; Kaiwa</h4>
+            <p>
+              Dengarkan audio kelas, lalu tirukan persis intonasi &amp;
+              kecepatannya minimal 3x. Pakai fitur suara (klik kartu) di app
+              ini buat latihan pelafalan kosakata dan frasa perkenalan.
+            </p>
+          </div>
+          <div class="tips-section">
+            <h4>⏱️ 10–15 Menit / Hari</h4>
+            <p>
+              Sesi pendek tapi rutin jauh lebih efektif daripada belajar lama
+              tapi jarang. Selipkan waktu sebelum tidur atau saat commute.
+            </p>
+          </div>
+          <div class="tips-section">
+            <h4>📅 Rutinitas Anti Ketinggalan</h4>
+            <p>
+              Begitu modul pertemuan baru terbit, buka tab
+              <b>Pertemuan</b>, centang checklist yang sudah kamu baca, lalu
+              langsung latihan kosakata/kanjinya hari itu juga — walau kamu
+              nggak sempat ikut kelas live-nya.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="screen-pertemuan-detail" class="screen">
+        <div class="nav-bar">
+          <button class="back-btn" onclick="showScreen('screen-menu')">
+            ← Kembali
+          </button>
+          <span id="pertemuan-title" style="font-weight: bold">Pertemuan</span>
+        </div>
+        <div class="progress-track">
+          <div id="pertemuan-progress-bar" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div id="pertemuan-progress-label" class="pertemuan-card-pct">0% direview</div>
+        <div id="pertemuan-detail-content"></div>
       </div>
 
       <div id="screen-mode" class="screen">
         <div class="nav-bar">
-          <button class="back-btn" onclick="showScreen('screen-menu')">
+          <button class="back-btn" onclick="goBackFromMode()">
             ← Kembali
           </button>
           <span id="selected-day-title" style="font-weight: bold">Hari X</span>

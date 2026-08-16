@@ -996,32 +996,552 @@ const database = {
   ],
 };
 
+// ==========================================================================
+// KOSAKATA WKWK JAPANESE N5 (List Kosakata N5 - WKWK Japanese)
+// Sumber: N5_List_Kosakata_N5.pdf, dikelompokkan sesuai nomor kategori ①-⑥
+// ==========================================================================
+const wkwkDatabase = {
+  "① Orang dan Pekerjaan": [
+    { kanji: "私", kana: "わたし", romaji: "watashi", arti: "Saya" },
+    { kanji: "あなた", kana: "あなた", romaji: "anata", arti: "Kamu" },
+    { kanji: "彼", kana: "かれ", romaji: "kare", arti: "Dia (laki-laki)" },
+    { kanji: "彼女", kana: "かのじょ", romaji: "kanojo", arti: "Dia (perempuan)" },
+    { kanji: "人", kana: "ひと / ~じん", romaji: "hito / ~jin", arti: "Orang" },
+    { kanji: "方", kana: "かた", romaji: "kata", arti: "Orang (sopan)" },
+    { kanji: "女の人", kana: "おんなのひと", romaji: "onna no hito", arti: "Perempuan" },
+    { kanji: "男の人", kana: "おとこのひと", romaji: "otoko no hito", arti: "Laki-laki" },
+    { kanji: "友だち", kana: "ともだち", romaji: "tomodachi", arti: "Teman" },
+    { kanji: "先生", kana: "せんせい", romaji: "sensei", arti: "Guru (panggilan)" },
+    { kanji: "教師", kana: "きょうし", romaji: "kyoushi", arti: "Guru (pekerjaan)" },
+    { kanji: "学生", kana: "がくせい", romaji: "gakusei", arti: "Siswa" },
+    { kanji: "社長", kana: "しゃちょう", romaji: "shachou", arti: "CEO" },
+    { kanji: "会社員", kana: "かいしゃいん", romaji: "kaishain", arti: "Karyawan kantor" },
+    { kanji: "銀行員", kana: "ぎんこういん", romaji: "ginkouin", arti: "Pegawai bank" },
+    { kanji: "警察", kana: "けいさつ", romaji: "keisatsu", arti: "Polisi" },
+    { kanji: "医者", kana: "いしゃ", romaji: "isha", arti: "Dokter" },
+    { kanji: "看護師", kana: "かんごし", romaji: "kangoshi", arti: "Suster" },
+    { kanji: "エンジニア", kana: "エンジニア", romaji: "enjinia", arti: "Insinyur" },
+    { kanji: "店長", kana: "てんちょう", romaji: "tenchou", arti: "Pemilik toko" },
+    { kanji: "店員", kana: "てんいん", romaji: "ten'in", arti: "Pegawai toko" },
+    { kanji: "アルバイト", kana: "アルバイト", romaji: "arubaito", arti: "Kerja paruh waktu" },
+  ],
+  "② Keluargaku": [
+    { kanji: "家族", kana: "かぞく", romaji: "kazoku", arti: "Keluarga" },
+    { kanji: "両親", kana: "りょうしん", romaji: "ryoushin", arti: "Kedua orang tua" },
+    { kanji: "母", kana: "はは", romaji: "haha", arti: "Ibu" },
+    { kanji: "父", kana: "ちち", romaji: "chichi", arti: "Ayah" },
+    { kanji: "兄", kana: "あに", romaji: "ani", arti: "Kakak laki-laki" },
+    { kanji: "姉", kana: "あね", romaji: "ane", arti: "Kakak perempuan" },
+    { kanji: "弟", kana: "おとうと", romaji: "otouto", arti: "Adik laki-laki" },
+    { kanji: "妹", kana: "いもうと", romaji: "imouto", arti: "Adik perempuan" },
+    { kanji: "子ども", kana: "こども", romaji: "kodomo", arti: "Anak-anak" },
+    { kanji: "息子", kana: "むすこ", romaji: "musuko", arti: "Anak laki-laki" },
+    { kanji: "娘", kana: "むすめ", romaji: "musume", arti: "Anak perempuan" },
+  ],
+  "③ Keluarga Orang Lain / Panggilan": [
+    { kanji: "お母さん", kana: "おかあさん", romaji: "okaasan", arti: "Ibu (panggilan / punya orang lain)" },
+    { kanji: "お父さん", kana: "おとうさん", romaji: "otousan", arti: "Ayah (panggilan / punya orang lain)" },
+    { kanji: "お兄さん", kana: "おにいさん", romaji: "oniisan", arti: "Kakak laki-laki (panggilan / punya orang lain)" },
+    { kanji: "お姉さん", kana: "おねえさん", romaji: "oneesan", arti: "Kakak perempuan (panggilan / punya orang lain)" },
+  ],
+  "④ Negara": [
+    { kanji: "日本", kana: "にほん", romaji: "nihon", arti: "Jepang" },
+    { kanji: "中国", kana: "ちゅうごく", romaji: "chuugoku", arti: "China" },
+    { kanji: "韓国", kana: "かんこく", romaji: "kankoku", arti: "Korea" },
+    { kanji: "インドネシア", kana: "インドネシア", romaji: "indoneshia", arti: "Indonesia" },
+    { kanji: "アメリカ", kana: "アメリカ", romaji: "amerika", arti: "Amerika" },
+    { kanji: "イギリス", kana: "イギリス", romaji: "igirisu", arti: "Inggris" },
+    { kanji: "フランス", kana: "フランス", romaji: "furansu", arti: "Prancis" },
+    { kanji: "ドイツ", kana: "ドイツ", romaji: "doitsu", arti: "Jerman" },
+  ],
+  "⑤ Tempat": [
+    { kanji: "学校", kana: "がっこう", romaji: "gakkou", arti: "Sekolah" },
+    { kanji: "大学", kana: "だいがく", romaji: "daigaku", arti: "Universitas" },
+    { kanji: "家", kana: "うち / いえ", romaji: "uchi / ie", arti: "Rumah" },
+    { kanji: "病院", kana: "びょういん", romaji: "byouin", arti: "Rumah sakit" },
+    { kanji: "美容院", kana: "びよういん", romaji: "biyouin", arti: "Salon" },
+    { kanji: "会社", kana: "かいしゃ", romaji: "kaisha", arti: "Perusahaan" },
+    { kanji: "公園", kana: "こうえん", romaji: "kouen", arti: "Taman" },
+    { kanji: "教室", kana: "きょうしつ", romaji: "kyoushitsu", arti: "Kelas" },
+    { kanji: "お店", kana: "おみせ", romaji: "omise", arti: "Toko" },
+    { kanji: "部屋", kana: "へや", romaji: "heya", arti: "Kamar" },
+    { kanji: "図書館", kana: "としょかん", romaji: "toshokan", arti: "Perpustakaan" },
+    { kanji: "郵便局", kana: "ゆうびんきょく", romaji: "yuubinkyoku", arti: "Kantor pos" },
+    { kanji: "銀行", kana: "ぎんこう", romaji: "ginkou", arti: "Bank" },
+    { kanji: "駅", kana: "えき", romaji: "eki", arti: "Stasiun" },
+    { kanji: "町", kana: "まち", romaji: "machi", arti: "Kota" },
+    { kanji: "空港", kana: "くうこう", romaji: "kuukou", arti: "Bandara" },
+    { kanji: "本屋", kana: "ほんや", romaji: "honya", arti: "Toko buku" },
+    { kanji: "海", kana: "うみ", romaji: "umi", arti: "Laut / pantai" },
+    { kanji: "山", kana: "やま", romaji: "yama", arti: "Gunung" },
+    { kanji: "お手洗い／トイレ", kana: "おてあらい / トイレ", romaji: "otearai / toire", arti: "Toilet" },
+    { kanji: "喫茶店／カフェ", kana: "きっさてん / カフェ", romaji: "kissaten / kafe", arti: "Kafe" },
+    { kanji: "アパート", kana: "アパート", romaji: "apaato", arti: "Apartemen" },
+    { kanji: "レストラン", kana: "レストラン", romaji: "resutoran", arti: "Restoran" },
+    { kanji: "スーパー", kana: "スーパー", romaji: "suupaa", arti: "Supermarket" },
+    { kanji: "デパート", kana: "デパート", romaji: "depaato", arti: "Toserba" },
+  ],
+  "⑥ Sekolah": [
+    { kanji: "本", kana: "ほん", romaji: "hon", arti: "Buku" },
+    { kanji: "えんぴつ", kana: "えんぴつ", romaji: "enpitsu", arti: "Pensil" },
+    { kanji: "けしごむ", kana: "けしごむ", romaji: "keshigomu", arti: "Penghapus" },
+    { kanji: "ノート", kana: "ノート", romaji: "nooto", arti: "Buku catatan" },
+    { kanji: "ペン", kana: "ペン", romaji: "pen", arti: "Pulpen" },
+    { kanji: "マーカー", kana: "マーカー", romaji: "maakaa", arti: "Spidol" },
+    { kanji: "いす", kana: "いす", romaji: "isu", arti: "Kursi" },
+    { kanji: "つくえ", kana: "つくえ", romaji: "tsukue", arti: "Meja" },
+    { kanji: "黒板", kana: "こくばん", romaji: "kokuban", arti: "Papan tulis" },
+    { kanji: "紙", kana: "かみ", romaji: "kami", arti: "Kertas" },
+    { kanji: "花", kana: "はな", romaji: "hana", arti: "Bunga" },
+    { kanji: "たな", kana: "たな", romaji: "tana", arti: "Lemari / rak" },
+    { kanji: "ドア", kana: "ドア", romaji: "doa", arti: "Pintu" },
+    { kanji: "窓", kana: "まど", romaji: "mado", arti: "Jendela" },
+    { kanji: "地図", kana: "ちず", romaji: "chizu", arti: "Peta" },
+    { kanji: "授業", kana: "じゅぎょう", romaji: "jugyou", arti: "Pelajaran / kelas" },
+    { kanji: "問題", kana: "もんだい", romaji: "mondai", arti: "Soal / masalah" },
+    { kanji: "宿題", kana: "しゅくだい", romaji: "shukudai", arti: "PR" },
+    { kanji: "質問", kana: "しつもん", romaji: "shitsumon", arti: "Pertanyaan" },
+    { kanji: "答え", kana: "こたえ", romaji: "kotae", arti: "Jawaban" },
+    { kanji: "試験", kana: "しけん", romaji: "shiken", arti: "Ujian" },
+    { kanji: "テスト", kana: "テスト", romaji: "tesuto", arti: "Tes" },
+    { kanji: "準備", kana: "じゅんび", romaji: "junbi", arti: "Persiapan" },
+    { kanji: "休み", kana: "やすみ", romaji: "yasumi", arti: "Liburan" },
+    { kanji: "期末", kana: "きまつ", romaji: "kimatsu", arti: "Akhir semester" },
+  ],
+};
+
+// ==========================================================================
+// KOSAKATA & KANJI TAMBAHAN PER PERTEMUAN (dari modul kelas 02-05)
+// ==========================================================================
+const pertemuanVocab = {
+  "🎒 P3 - Benda Kelas Tambahan": [
+    { kanji: "かばん", kana: "かばん", romaji: "kaban", arti: "Tas" },
+    { kanji: "教科書", kana: "きょうかしょ", romaji: "kyoukasho", arti: "Buku pelajaran" },
+    { kanji: "筆箱", kana: "ふでばこ", romaji: "fudebako", arti: "Kotak pensil" },
+    { kanji: "ネクタイ", kana: "ネクタイ", romaji: "nekutai", arti: "Dasi" },
+    { kanji: "靴", kana: "くつ", romaji: "kutsu", arti: "Sepatu" },
+    { kanji: "ベルト", kana: "ベルト", romaji: "beruto", arti: "Sabuk / ikat pinggang" },
+    { kanji: "帽子", kana: "ぼうし", romaji: "boushi", arti: "Topi" },
+    { kanji: "眼鏡", kana: "めがね", romaji: "megane", arti: "Kacamata" },
+    { kanji: "腕時計", kana: "うでどけい", romaji: "udedokei", arti: "Jam tangan" },
+  ],
+  "🔢 P3 - Bilangan & Hitungan Orang": [
+    { kanji: "一", kana: "いち", romaji: "ichi", arti: "Satu (1)" },
+    { kanji: "二", kana: "に", romaji: "ni", arti: "Dua (2)" },
+    { kanji: "三", kana: "さん", romaji: "san", arti: "Tiga (3)" },
+    { kanji: "四", kana: "よん / し", romaji: "yon / shi", arti: "Empat (4)" },
+    { kanji: "五", kana: "ご", romaji: "go", arti: "Lima (5)" },
+    { kanji: "六", kana: "ろく", romaji: "roku", arti: "Enam (6)" },
+    { kanji: "七", kana: "なな / しち", romaji: "nana / shichi", arti: "Tujuh (7)" },
+    { kanji: "八", kana: "はち", romaji: "hachi", arti: "Delapan (8)" },
+    { kanji: "九", kana: "きゅう / く", romaji: "kyuu / ku", arti: "Sembilan (9)" },
+    { kanji: "十", kana: "じゅう", romaji: "juu", arti: "Sepuluh (10)" },
+    { kanji: "百", kana: "ひゃく", romaji: "hyaku", arti: "Seratus (100)" },
+    { kanji: "一人", kana: "ひとり", romaji: "hitori", arti: "1 orang" },
+    { kanji: "二人", kana: "ふたり", romaji: "futari", arti: "2 orang" },
+    { kanji: "三人", kana: "さんにん", romaji: "sannin", arti: "3 orang" },
+    { kanji: "四人", kana: "よにん", romaji: "yonin", arti: "4 orang" },
+    { kanji: "何人", kana: "なんにん", romaji: "nan-nin", arti: "Berapa orang" },
+  ],
+  "🈁 P4 - Kanji Angka (一〜千)": [
+    { kanji: "一", kana: "いち ・ ひと(つ)", romaji: "ichi / hitotsu", arti: "[Kanji] Satu (1 goresan)" },
+    { kanji: "二", kana: "に ・ ふた(つ)", romaji: "ni / futatsu", arti: "[Kanji] Dua (2 goresan)" },
+    { kanji: "三", kana: "さん ・ みっ(つ)", romaji: "san / mittsu", arti: "[Kanji] Tiga (3 goresan)" },
+    { kanji: "四", kana: "し ・ よっ(つ) / よん", romaji: "shi / yottsu / yon", arti: "[Kanji] Empat (5 goresan)" },
+    { kanji: "五", kana: "ご ・ いつ(つ)", romaji: "go / itsutsu", arti: "[Kanji] Lima (4 goresan)" },
+    { kanji: "六", kana: "ろく ・ むっ(つ)", romaji: "roku / muttsu", arti: "[Kanji] Enam (4 goresan)" },
+    { kanji: "七", kana: "しち ・ なな(つ)", romaji: "shichi / nanatsu", arti: "[Kanji] Tujuh (2 goresan)" },
+    { kanji: "八", kana: "はち ・ やっ(つ)", romaji: "hachi / yattsu", arti: "[Kanji] Delapan (2 goresan)" },
+    { kanji: "九", kana: "きゅう / く ・ ここの(つ)", romaji: "kyuu / ku / kokonotsu", arti: "[Kanji] Sembilan (2 goresan)" },
+    { kanji: "十", kana: "じゅう ・ とお", romaji: "juu / too", arti: "[Kanji] Sepuluh (2 goresan)" },
+    { kanji: "百", kana: "ひゃく", romaji: "hyaku", arti: "[Kanji] Seratus (6 goresan)" },
+    { kanji: "千", kana: "せん", romaji: "sen", arti: "[Kanji] Seribu (3 goresan)" },
+  ],
+  "🎤 P5 - Frasa & Kosakata Perkenalan": [
+    { kanji: "はじめまして", kana: "はじめまして", romaji: "hajimemashite", arti: "Perkenalkan (salam awal bertemu)" },
+    { kanji: "私はブディです", kana: "わたしはブディです", romaji: "watashi wa Budi desu", arti: "Saya adalah Budi — pola: 私は[nama]です" },
+    { kanji: "インドネシアから来ました", kana: "インドネシアからきました", romaji: "Indoneshia kara kimashita", arti: "Saya berasal dari Indonesia — pola: [asal]から来ました" },
+    { kanji: "ジャカルタに住んでいます", kana: "ジャカルタにすんでいます", romaji: "Jakaruta ni sundeimasu", arti: "Saya tinggal di Jakarta — pola: [tempat]に住んでいます" },
+    { kanji: "私は学生です", kana: "わたしはがくせいです", romaji: "watashi wa gakusei desu", arti: "Saya adalah siswa — pola: 私は[pekerjaan]です" },
+    { kanji: "WKWKの先生です", kana: "WKWKのせんせいです", romaji: "WKWK no sensei desu", arti: "Saya adalah guru dari WKWK — pola: [instansi]の[jabatan]です" },
+    { kanji: "好きな食べ物はラーメンです", kana: "すきなたべものはラーメンです", romaji: "sukina tabemono wa raamen desu", arti: "Makanan kesukaan saya ramen — pola: 好きな食べ物は[makanan]です" },
+    { kanji: "好きな飲み物はコーヒーです", kana: "すきなのみものはコーヒーです", romaji: "sukina nomimono wa koohii desu", arti: "Minuman kesukaan saya kopi — pola: 好きな飲み物は[minuman]です" },
+    { kanji: "何", kana: "なん / なに", romaji: "nan / nani", arti: "Apa" },
+    { kanji: "どこ", kana: "どこ", romaji: "doko", arti: "Di mana" },
+    { kanji: "名前", kana: "なまえ", romaji: "namae", arti: "Nama" },
+    { kanji: "来ました", kana: "きました", romaji: "kimashita", arti: "(telah) datang" },
+    { kanji: "住んでいます", kana: "すんでいます", romaji: "sundeimasu", arti: "(sedang) tinggal" },
+    { kanji: "仕事", kana: "しごと", romaji: "shigoto", arti: "Pekerjaan" },
+    { kanji: "好き", kana: "すき", romaji: "suki", arti: "Suka" },
+    { kanji: "食べ物", kana: "たべもの", romaji: "tabemono", arti: "Makanan" },
+    { kanji: "飲み物", kana: "のみもの", romaji: "nomimono", arti: "Minuman" },
+  ],
+};
+
+// Gabungan semua set kosakata supaya mesin flashcard/kuis bisa akses satu-satu
+const allSets = Object.assign({}, database, wkwkDatabase, pertemuanVocab);
+
+// ==========================================================================
+// DATA PERTEMUAN (checklist materi kelas + catatan ringkas + link latihan)
+// ==========================================================================
+const pertemuanData = {
+  "02": {
+    title: "Pertemuan 2 — Tata Bahasa 1",
+    subtitle: "Frasa Sehari-hari, Profesi, Keluarga & Pola ~wa~desu",
+    topics: [
+      "Frasa yang sering digunakan (salam, terima kasih, maaf, berpisah, menjawab)",
+      "Nama-nama Profesi",
+      "Kosakata Keluarga",
+      "Tata Bahasa: A は B です (A adalah B)",
+      "Tata Bahasa: A は B ですか (Apakah A adalah B?)",
+      "Tata Bahasa: A も B (A juga B)",
+      "Tata Bahasa: A の B (kepemilikan)",
+      "Tata Bahasa: A と B (A dan B)",
+    ],
+    catatan: `
+      <p><b>A は B です</b> — 私は田中です (Saya adalah Tanaka). 田中さんは先生です (Tanaka adalah guru).</p>
+      <p><b>A は B ですか</b> — tambahkan か di akhir untuk bertanya. イマンさんは医者ですか。(Apakah Iman dokter?)</p>
+      <p><b>A も B</b> — partikel も menggantikan は saat subjek sama seperti sebelumnya. タクヤさんは医者です。イマンさんも医者です。</p>
+      <p><b>A の B</b> — menunjukkan kepemilikan/hubungan. イマンさんのお母さんです (Ibunya Iman). 私の父です (Ayah saya).</p>
+      <p><b>A と B</b> — menghubungkan 2 kata benda, artinya "dan". 父と母 (Ayah dan ibu).</p>
+    `,
+    vocabKeys: ["① Orang dan Pekerjaan", "② Keluargaku"],
+  },
+  "03": {
+    title: "Pertemuan 3 — Tata Bahasa 2",
+    subtitle: "Kata Tunjuk Benda, Bilangan & Hitungan Orang",
+    topics: [
+      "Kosakata Benda di Kelas",
+      "Kata Penunjuk Benda: これ／それ／あれ／どれ",
+      "Kata Penunjuk Benda & Orang: この／その／あの／どの",
+      "Bilangan (angka 1-100)",
+      "Hitungan Orang (~人)",
+    ],
+    catatan: `
+      <p><b>これ / それ / あれ / どれ</b> — berdiri sendiri (tanpa kata benda): ini / itu (dekat lawan bicara) / itu (jauh) / yang mana.</p>
+      <p><b>この / その / あの / どの</b> + kata benda — harus selalu diikuti kata benda. Contoh: この本 (buku ini), その靴 (sepatu itu).</p>
+      <p><b>Bilangan dasar</b>: いち・に・さん・よん・ご・ろく・なな・はち・きゅう・じゅう (1-10). Belasan = じゅう + angka (11 = じゅういち). Puluhan = angka + じゅう (20 = にじゅう). 100 = ひゃく.</p>
+      <p><b>Hitungan orang</b>: 1人=ひとり, 2人=ふたり, mulai 3人 pakai angka+にん (3人=さんにん). Tanya: 何人 (なんにん) = berapa orang.</p>
+    `,
+    vocabKeys: ["🎒 P3 - Benda Kelas Tambahan", "🔢 P3 - Bilangan & Hitungan Orang", "⑥ Sekolah"],
+  },
+  "04": {
+    title: "Pertemuan 4 — Kanji 1",
+    subtitle: "Tentang Kanji, Bushu & Kanji Angka 一〜千",
+    topics: [
+      "Tentang Kanji (asal-usul, cara baca Kun-yomi & On-yomi)",
+      "Tips Mengingat Kanji lewat Bushu (bagian pembentuk kanji)",
+      "Kanji Angka: 一 二 三 四 五 六 七 八 九 十 百 千",
+    ],
+    catatan: `
+      <p><b>Tentang Kanji</b>: huruf yang diadopsi dari Cina, dipakai di Jepang sebelum ada hiragana/katakana. Tiap kanji punya arti sendiri dan 2 cara baca: <i>Kun-yomi</i> (baca asli Jepang) &amp; <i>On-yomi</i> (baca serapan Cina).</p>
+      <p><b>Bushu (部首)</b> = bagian utama pembentuk kanji, terbagi 7 posisi (kiri, kanan, atas, kiri+atas, kiri+bawah, bawah, mengelilingi). Kenali bushu supaya lebih gampang menghafal kanji baru &amp; menebak artinya walau belum pernah belajar kanji itu.</p>
+      <p><b>Contoh gabungan kanji angka</b> yang wajib diingat:</p>
+      <table>
+        <tr><td>一月 (いちがつ)</td><td>Januari</td><td>一回 (いっかい)</td><td>1 kali</td><td>一人 (ひとり)</td><td>1 orang</td></tr>
+        <tr><td>二月 (にがつ)</td><td>Februari</td><td>二回 (にかい)</td><td>2 kali</td><td>二人 (ふたり)</td><td>2 orang</td></tr>
+        <tr><td>三月 (さんがつ)</td><td>Maret</td><td>三日 (みっか)</td><td>Tgl 3</td><td>三ヶ月 (さんかげつ)</td><td>3 bulan</td></tr>
+        <tr><td>四月 (しがつ)</td><td>April</td><td>四時 (よじ)</td><td>Jam 4</td><td>四人 (よにん)</td><td>4 orang</td></tr>
+        <tr><td>五月 (ごがつ)</td><td>Mei</td><td>五時 (ごじ)</td><td>Jam 5</td><td>五人 (ごにん)</td><td>5 orang</td></tr>
+        <tr><td>六月 (ろくがつ)</td><td>Juni</td><td>六時 (ろくじ)</td><td>Jam 6</td><td>六日 (むいか)</td><td>Tgl 6</td></tr>
+        <tr><td>七月 (しちがつ)</td><td>Juli</td><td>七時 (しちじ)</td><td>Jam 7</td><td>七人 (しちにん)</td><td>7 orang</td></tr>
+        <tr><td>八月 (はちがつ)</td><td>Agustus</td><td>八時 (はちじ)</td><td>Jam 8</td><td>八つ (やっつ)</td><td>8 buah</td></tr>
+        <tr><td>九月 (くがつ)</td><td>September</td><td>九日 (ここのか)</td><td>Tgl 9</td><td>九人 (きゅうにん)</td><td>9 orang</td></tr>
+        <tr><td>十月 (じゅうがつ)</td><td>Oktober</td><td>十回 (じゅっかい)</td><td>10 kali</td><td>十日 (とおか)</td><td>Tgl 10</td></tr>
+        <tr><td>三百 (さんびゃく)</td><td>300</td><td>百円 (ひゃくえん)</td><td>¥100</td><td>百人 (ひゃくにん)</td><td>100 orang</td></tr>
+        <tr><td>二千年 (にせんねん)</td><td>Tahun 2000</td><td>三千円 (さんぜんえん)</td><td>¥3000</td><td>千人 (せんにん)</td><td>1000 orang</td></tr>
+      </table>
+    `,
+    vocabKeys: ["🈁 P4 - Kanji Angka (一〜千)"],
+  },
+  "05": {
+    title: "Pertemuan 5 — Choukai & Kaiwa 1",
+    subtitle: "Latihan Mendengar & Perkenalan Diri",
+    topics: [
+      "Latihan Mendengar (Choukai): audio perkenalan diri",
+      "Ayo Latihan! — 8 pola kalimat perkenalan diri",
+      "Kosakata Baru terkait perkenalan diri",
+    ],
+    catatan: `
+      <p>Pertemuan ini fokus <b>choukai</b> (mendengar) &amp; <b>kaiwa</b> (percakapan). Kalau kamu nggak sempat dengar audio kelasnya, kejar dengan cara ini:</p>
+      <p>1. Hafalkan 8 pola kalimat perkenalan diri di kartu latihan (klik kartu buat dengar pelafalannya).</p>
+      <p>2. Susun perkenalan dirimu sendiri pakai pola: はじめまして → 私は[nama]です → [asal]から来ました → [tempat tinggal]に住んでいます → 私は[pekerjaan]です → 好きな食べ物/飲み物は[...]です.</p>
+      <p>3. Ucapkan keras-keras (shadowing), rekam kalau bisa, lalu bandingkan pelafalanmu dengan suara di app ini.</p>
+    `,
+    vocabKeys: ["🎤 P5 - Frasa & Kosakata Perkenalan"],
+  },
+};
+
 let hariTerpilih = "";
 let materiAktif = [];
 let indexSaatIni = 0;
 let isCardFlipped = false;
+let originScreen = "screen-menu";
+let currentPertemuanId = null;
 
 function showScreen(screenId) {
   document
     .querySelectorAll(".screen")
     .forEach((s) => s.classList.remove("active"));
   document.getElementById(screenId).classList.add("active");
-}
-
-function renderMenu() {
-  const list = document.getElementById("day-list");
-  list.innerHTML = "";
-  for (let hari in database) {
-    let btn = document.createElement("button");
-    btn.className = "menu-btn";
-    btn.innerText = hari + ` (${database[hari].length} Kata)`;
-    btn.onclick = () => pilihHari(hari);
-    list.appendChild(btn);
+  if (screenId === "screen-menu") {
+    renderAll();
   }
 }
 
-function pilihHari(hari) {
+function goBackFromMode() {
+  showScreen(originScreen);
+}
+
+function switchTab(tab) {
+  document
+    .querySelectorAll(".tab-panel")
+    .forEach((p) => p.classList.remove("active"));
+  document
+    .querySelectorAll(".tab-btn")
+    .forEach((b) => b.classList.remove("active"));
+  document.getElementById("tab-" + tab).classList.add("active");
+  document
+    .querySelector('.tab-btn[data-tab="' + tab + '"]')
+    .classList.add("active");
+}
+
+function renderAll() {
+  renderKosakataList();
+  renderPertemuanList();
+  renderStats();
+}
+
+// --- PROGRES: TERAKHIR DIPELAJARI ---
+
+function loadStudiedStore() {
+  return JSON.parse(localStorage.getItem("kotobaLastStudied") || "{}");
+}
+
+function markStudied(key) {
+  const store = loadStudiedStore();
+  store[key] = new Date().toISOString();
+  localStorage.setItem("kotobaLastStudied", JSON.stringify(store));
+}
+
+function getStudiedLabel(key) {
+  const store = loadStudiedStore();
+  if (!store[key]) return "Belum dipelajari";
+  const d = new Date(store[key]);
+  return (
+    "Terakhir: " +
+    d.toLocaleDateString("id-ID", { day: "numeric", month: "short" })
+  );
+}
+
+// --- PROGRES: CHECKLIST PERTEMUAN ---
+
+function loadChecklistStore() {
+  return JSON.parse(localStorage.getItem("kotobaPertemuanChecklist") || "{}");
+}
+
+function saveChecklistStore(store) {
+  localStorage.setItem("kotobaPertemuanChecklist", JSON.stringify(store));
+}
+
+function getChecklist(id, len) {
+  const store = loadChecklistStore();
+  const arr = store[id] ? store[id].slice() : [];
+  while (arr.length < len) arr.push(false);
+  return arr;
+}
+
+function toggleChecklist(id, idx) {
+  const store = loadChecklistStore();
+  const data = pertemuanData[id];
+  const arr = getChecklist(id, data.topics.length);
+  arr[idx] = !arr[idx];
+  store[id] = arr;
+  saveChecklistStore(store);
+  renderPertemuanDetail(id);
+}
+
+function pertemuanProgress(id) {
+  const data = pertemuanData[id];
+  const checklist = getChecklist(id, data.topics.length);
+  const done = checklist.filter(Boolean).length;
+  return Math.round((done / data.topics.length) * 100);
+}
+
+// --- STATS BAR ---
+
+function renderStats() {
+  const bar = document.getElementById("stats-bar");
+  const totalSets =
+    Object.keys(database).length + Object.keys(wkwkDatabase).length;
+  const studiedStore = loadStudiedStore();
+  const studiedCount = Object.keys(studiedStore).filter(
+    (k) => database[k] || wkwkDatabase[k],
+  ).length;
+  const pertemuanIds = Object.keys(pertemuanData);
+  const doneP = pertemuanIds.filter((id) => pertemuanProgress(id) === 100)
+    .length;
+  bar.innerHTML =
+    "🔥 " +
+    studiedCount +
+    "/" +
+    totalSets +
+    " set kosakata dipelajari &nbsp;•&nbsp; 🗓️ " +
+    doneP +
+    "/" +
+    pertemuanIds.length +
+    " pertemuan direview";
+}
+
+// --- TAB KOSAKATA ---
+
+function renderKosakataList() {
+  const list = document.getElementById("kosakata-list");
+  list.innerHTML = "";
+
+  function addHeading(text) {
+    const h = document.createElement("h4");
+    h.className = "group-heading";
+    h.innerText = text;
+    list.appendChild(h);
+  }
+
+  function addButtons(obj, origin) {
+    for (let key in obj) {
+      let btn = document.createElement("button");
+      btn.className = "menu-btn";
+      btn.innerHTML =
+        '<span class="btn-title">' +
+        key +
+        "</span>" +
+        '<span class="btn-meta">' +
+        obj[key].length +
+        " kata · " +
+        getStudiedLabel(key) +
+        "</span>";
+      btn.onclick = () => pilihHari(key, origin);
+      list.appendChild(btn);
+    }
+  }
+
+  addHeading("📘 Materi Kelas (MNN)");
+  addButtons(database, "screen-menu");
+  addHeading("🈁 Kosakata Tambahan – WKWK N5");
+  addButtons(wkwkDatabase, "screen-menu");
+}
+
+// --- TAB PERTEMUAN ---
+
+function renderPertemuanList() {
+  const wrap = document.getElementById("pertemuan-list");
+  wrap.innerHTML = "";
+  Object.keys(pertemuanData).forEach((id) => {
+    const data = pertemuanData[id];
+    const pct = pertemuanProgress(id);
+    const btn = document.createElement("button");
+    btn.className = "menu-btn pertemuan-card";
+    btn.innerHTML =
+      '<div class="pertemuan-card-title">' +
+      data.title +
+      "</div>" +
+      '<div class="pertemuan-card-sub">' +
+      data.subtitle +
+      "</div>" +
+      '<div class="progress-track"><div class="progress-fill" style="width:' +
+      pct +
+      '%"></div></div>' +
+      '<div class="pertemuan-card-pct">' +
+      pct +
+      "% direview</div>";
+    btn.onclick = () => openPertemuan(id);
+    wrap.appendChild(btn);
+  });
+}
+
+function openPertemuan(id) {
+  currentPertemuanId = id;
+  renderPertemuanDetail(id);
+  showScreen("screen-pertemuan-detail");
+}
+
+function renderPertemuanDetail(id) {
+  const data = pertemuanData[id];
+  document.getElementById("pertemuan-title").innerText = data.title;
+
+  const pct = pertemuanProgress(id);
+  document.getElementById("pertemuan-progress-bar").style.width = pct + "%";
+  document.getElementById("pertemuan-progress-label").innerText =
+    pct + "% direview";
+
+  const checklist = getChecklist(id, data.topics.length);
+  const content = document.getElementById("pertemuan-detail-content");
+  content.innerHTML = "";
+
+  const subtitle = document.createElement("p");
+  subtitle.className = "pertemuan-subtitle";
+  subtitle.innerText = data.subtitle;
+  content.appendChild(subtitle);
+
+  const h1 = document.createElement("h4");
+  h1.innerText = "✅ Checklist Materi";
+  content.appendChild(h1);
+
+  const checklistWrap = document.createElement("div");
+  checklistWrap.className = "checklist";
+  data.topics.forEach((topic, i) => {
+    const label = document.createElement("label");
+    label.className = "checklist-item";
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = !!checklist[i];
+    cb.onchange = () => toggleChecklist(id, i);
+    label.appendChild(cb);
+    const span = document.createElement("span");
+    span.innerText = topic;
+    label.appendChild(span);
+    checklistWrap.appendChild(label);
+  });
+  content.appendChild(checklistWrap);
+
+  const h2 = document.createElement("h4");
+  h2.innerText = "📝 Catatan Ringkas";
+  content.appendChild(h2);
+
+  const catatanBox = document.createElement("div");
+  catatanBox.className = "catatan-box";
+  catatanBox.innerHTML = data.catatan;
+  content.appendChild(catatanBox);
+
+  const h3 = document.createElement("h4");
+  h3.innerText = "🎯 Latihan Kosakata";
+  content.appendChild(h3);
+
+  const vocabWrap = document.createElement("div");
+  vocabWrap.className = "vocab-links";
+  data.vocabKeys.forEach((key) => {
+    const count = allSets[key] ? allSets[key].length : 0;
+    const btn = document.createElement("button");
+    btn.className = "menu-btn";
+    btn.innerHTML =
+      '<span class="btn-title">' +
+      key +
+      "</span>" +
+      '<span class="btn-meta">' +
+      count +
+      " kata · " +
+      getStudiedLabel(key) +
+      "</span>";
+    btn.onclick = () => pilihHari(key, "screen-pertemuan-detail");
+    vocabWrap.appendChild(btn);
+  });
+  content.appendChild(vocabWrap);
+}
+
+// --- PILIH MATERI (dipakai kosakata MNN, WKWK, maupun pertemuan) ---
+
+function pilihHari(hari, origin) {
   hariTerpilih = hari;
+  originScreen = origin || "screen-menu";
   document.getElementById("selected-day-title").innerText = hari;
   showScreen("screen-mode");
 }
@@ -1029,7 +1549,7 @@ function pilihHari(hari) {
 // --- FLASHCARD ---
 
 function mulaiFlashcard() {
-  materiAktif = [...database[hariTerpilih]].sort(() => 0.5 - Math.random());
+  materiAktif = [...allSets[hariTerpilih]].sort(() => 0.5 - Math.random());
   indexSaatIni = 0;
   document.getElementById("fc-total").innerText = materiAktif.length;
   renderFlashcard();
@@ -1038,6 +1558,7 @@ function mulaiFlashcard() {
 
 function renderFlashcard() {
   if (indexSaatIni >= materiAktif.length) {
+    markStudied(hariTerpilih);
     alert("Sesi belajar selesai!");
     showScreen("screen-mode");
     return;
@@ -1092,11 +1613,11 @@ let soalKuis = [];
 let indexKuis = 0;
 
 function mulaiKuis() {
-  if (database[hariTerpilih].length < 4) {
+  if (allSets[hariTerpilih].length < 4) {
     alert("Kuis butuh minimal 4 kata dalam database hari ini.");
     return;
   }
-  soalKuis = [...database[hariTerpilih]].sort(() => 0.5 - Math.random());
+  soalKuis = [...allSets[hariTerpilih]].sort(() => 0.5 - Math.random());
   indexKuis = 0;
   document.getElementById("qz-total").innerText = soalKuis.length;
   renderKuis();
@@ -1105,6 +1626,7 @@ function mulaiKuis() {
 
 function renderKuis() {
   if (indexKuis >= soalKuis.length) {
+    markStudied(hariTerpilih);
     alert("Kuis Selesai! Kerja Bagus.");
     showScreen("screen-mode");
     return;
@@ -1114,7 +1636,7 @@ function renderKuis() {
   let kataBenar = soalKuis[indexKuis];
   document.getElementById("qz-kanji").innerText = kataBenar.kanji;
 
-  let pilihanSalah = database[hariTerpilih]
+  let pilihanSalah = allSets[hariTerpilih]
     .filter((k) => k.kanji !== kataBenar.kanji)
     .sort(() => 0.5 - Math.random())
     .slice(0, 3);
@@ -1151,4 +1673,4 @@ function cekJawaban(isBenar, kanjiBenar) {
   }
 }
 
-renderMenu();
+renderAll();
